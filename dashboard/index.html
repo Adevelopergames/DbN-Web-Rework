@@ -1,108 +1,127 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Dead By NightLight</title>
+  <meta name="description" content="Your Dead By NightLight player dashboard: Roblox account, achievements and statistics." />
 
-    <title>Dashboard - Dead By NightLight</title>
-
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="../js/dashboard.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
-<body>
-
-    <header class="dashboard-header">
-        <a class="brand" href="../">
-            <span class="brand-logo">DbN</span>
-            <span>
-                <strong>DEAD BY NIGHTLIGHT</strong>
-                <small>USER DASHBOARD</small>
-            </span>
-        </a>
-
-        <a href="../" class="back-button">Back to website</a>
+<body data-page="dashboard" data-root="../">
+  <div class="wrap">
+    <header class="sitebar" role="banner">
+      <a class="brand" href="../" data-nav="home" aria-label="Dead By NightLight - home">
+        <div class="logo" aria-hidden="true">DbN</div>
+        <div>
+          <h1>DEAD BY NIGHTLIGHT</h1>
+          <div class="brand-sub">Official Game Page</div>
+        </div>
+      </a>
+      <div id="user-panel">
+        <button id="discord-login" class="discord-login" type="button" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.545 2.907A13.227 13.227 0 0 0 10.227 2a.062.062 0 0 0-.06.043c-.145.514-.31 1.184-.425 1.714a12.19 12.19 0 0 0-3.484 0c-.115-.53-.28-1.2-.425-1.714A.062.062 0 0 0 5.773 2a13.14 13.14 0 0 0-3.318.907.041.041 0 0 0-.019.017C.533 5.91-.32 8.845.099 11.735a.074.074 0 0 0 .028.047 13.394 13.394 0 0 0 4.089 2.088.061.061 0 0 0 .067-.022c.315-.43.597-.885.84-1.37a.062.062 0 0 0-.034-.084 8.876 8.876 0 0 1-1.285-.613.062.062 0 0 1-.006-.103c.086-.065.173-.133.257-.202a.061.061 0 0 1 .064-.01c2.684 1.226 5.586 1.226 8.238 0a.061.061 0 0 1 .065.009c.084.07.171.138.257.203a.062.062 0 0 1-.006.102 8.593 8.593 0 0 1-1.286.614.063.063 0 0 0-.033.084c.244.484.526.939.84 1.369a.06.06 0 0 0 .067.022 13.365 13.365 0 0 0 4.089-2.088.05.05 0 0 0 .028-.047c.5-3.177-.838-6.084-2.34-8.811a.041.041 0 0 0-.019-.017Z"/></svg>
+          Continue with Discord
+        </button>
+      </div>
     </header>
 
-    <main class="dashboard-container">
+    <main data-view="dashboard" class="view-dashboard">
 
-        <section class="welcome-section">
-            <p class="eyebrow">PLAYER CENTER</p>
-            <h1>Welcome back, <span id="welcome-name">Player</span></h1>
-            <p>Manage your account and access your player information.</p>
-        </section>
+      <a class="dash-back" href="../" data-nav="home">← Back to website</a>
 
-        <section class="profile-card">
-            <div class="profile-heading">
-                <img id="discord-avatar" src="" alt="Discord avatar">
+      <section class="welcome-section">
+        <p class="eyebrow">PLAYER CENTER</p>
+        <h1>Welcome back, <span id="welcome-name">Player</span></h1>
+        <p class="lead">Manage your account and access your player information.</p>
+      </section>
 
-                <div class="profile-info">
-                    <h2 id="discord-name">Loading...</h2>
-                    <p id="discord-username"></p>
-                    <span class="status-badge">Discord connected</span>
-                </div>
-            </div>
+      <section class="profile-card" aria-label="Discord profile">
+        <div class="profile-heading">
+          <img id="discord-avatar" src="" alt="Discord avatar">
 
-            <div class="profile-details">
-                <div class="detail-item">
-                    <span>ACCOUNT PROVIDER</span>
-                    <strong>Discord</strong>
-                </div>
+          <div class="profile-info">
+            <h2 id="discord-name">Loading...</h2>
+            <p id="discord-username"></p>
+            <span class="status-badge">Discord connected</span>
+          </div>
+        </div>
 
-                <div class="detail-item">
-                    <span>DISCORD USER ID</span>
-                    <strong id="discord-id">Loading...</strong>
-                </div>
+        <div class="profile-details">
+          <div class="detail-item">
+            <span>ACCOUNT PROVIDER</span>
+            <strong>Discord</strong>
+          </div>
 
-                <div class="detail-item">
-                    <span>ACCOUNT STATUS</span>
-                    <strong class="status-text">Authenticated</strong>
-                </div>
-            </div>
-        </section>
+          <div class="detail-item">
+            <span>DISCORD USER ID</span>
+            <strong id="discord-id">Loading...</strong>
+          </div>
 
-        <section class="dashboard-grid">
+          <div class="detail-item">
+            <span>ACCOUNT STATUS</span>
+            <strong class="status-text">Authenticated</strong>
+          </div>
+        </div>
+      </section>
 
-            <article class="dashboard-card">
-                <div class="card-icon">🎮</div>
-                <h2>Roblox Profile</h2>
-                <p id="roblox-status">
-                    Your Roblox account has not been linked yet.
-                </p>
-                <button class="action-button" id="roblox-button" disabled>
-                    Coming soon
-                </button>
-            </article>
+      <section class="dashboard-grid">
 
-            <article class="dashboard-card">
-                <div class="card-icon">🏆</div>
-                <h2>Achievements</h2>
-                <p>View your Dead By NightLight achievements and progress.</p>
-                <div class="placeholder-label">NOT AVAILABLE YET</div>
-            </article>
+        <article class="dashboard-card" id="roblox">
+          <div class="card-icon" aria-hidden="true">🎮</div>
+          <h2>Roblox Profile</h2>
+          <div id="roblox-content"><p>Loading…</p></div>
+        </article>
 
-            <article class="dashboard-card">
-                <div class="card-icon">📊</div>
-                <h2>Player Statistics</h2>
-                <p>Your game statistics will appear here once the game integration is implemented.</p>
-                <div class="placeholder-label">NOT AVAILABLE YET</div>
-            </article>
+        <article class="dashboard-card" id="discord">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h2>Discord Server</h2>
+          <div id="discord-content"><p>Loading…</p></div>
+        </article>
 
-            <article class="dashboard-card">
-                <div class="card-icon">⚙️</div>
-                <h2>Account Settings</h2>
-                <p>Account preferences and linked services.</p>
-                <div class="placeholder-label">NOT AVAILABLE YET</div>
-            </article>
+        <article class="dashboard-card wide" id="achievements">
+          <div class="card-icon" aria-hidden="true">🏆</div>
+          <h2>Achievements</h2>
+          <div id="achievements-content"><p>Loading…</p></div>
+        </article>
 
-        </section>
+        <article class="dashboard-card" id="stats">
+          <div class="card-icon" aria-hidden="true">📊</div>
+          <h2>Player Statistics</h2>
+          <div id="stats-content"><p>Loading…</p></div>
+        </article>
 
-        <p id="dashboard-error" class="error-message" hidden></p>
+        <article class="dashboard-card" id="settings">
+          <div class="card-icon" aria-hidden="true">⚙️</div>
+          <h2>Account Settings</h2>
+          <div id="settings-content"></div>
+        </article>
+
+      </section>
+
+      <div class="demo-box" id="demo-box" hidden>
+        <h3>🧪 Demo tools</h3>
+        <p>In the real site, Roblox stats arrive from the game server. Here you can fake a finished match to see stats and achievements react.</p>
+        <button class="btn small" id="demo-simulate" type="button">Simulate a game session</button>
+      </div>
+
+      <p id="dashboard-error" class="error-message" role="alert" hidden></p>
 
     </main>
 
-    <footer class="dashboard-footer">
-        Dead By NightLight &copy; 2026 - Adeveloper_games
+    <footer class="sitefoot" role="contentinfo">
+      <div>&copy; Dead By NightLight © 2021 - 2027 // Adeveloper_games. All Rights Reserved.</div>
     </footer>
+  </div>
 
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/mock-api.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/boot.js"></script>
 </body>
 </html>

@@ -1,648 +1,50 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Dead By NightLight - Official Page</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/auth.css">
-
-  <style>
-    :root{
-      --bg:#0b0b0b;
-      --panel:#111214;
-      --muted:#bfbfbf;
-      --accent:#f44336;
-      --accent-2:#1db954;
-      --glass: rgba(255,255,255,0.03);
-      --radius:10px;
-      --max-width:1200px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: "Inter", "Oswald", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background: linear-gradient(180deg, #050505 0%, #0f0f10 100%);
-      color:var(--muted);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      padding-bottom:40px;
-    }
-
-    .wrap{
-      max-width:var(--max-width);
-      margin:28px auto;
-      padding:20px;
-    }
-
-    header.sitebar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      margin-bottom:18px;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .brand .logo{
-      width:56px;
-      height:56px;
-      background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      border-radius:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-weight:700;
-      color:var(--accent);
-      font-size:18px;
-      letter-spacing:1px;
-    }
-
-    .brand h1{
-      margin:0;
-      font-family: "Oswald", sans-serif;
-      font-size:20px;
-      color:var(--accent);
-      letter-spacing:1px;
-    }
-
-    .main-grid{
-      display:grid;
-      grid-template-columns: 1fr 320px;
-      gap:20px;
-      align-items:start;
-    }
-
-    .game-card{
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-radius:var(--radius);
-      overflow:hidden;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-    }
-
-    .banner{
-      position:relative;
-      height:320px;
-      background: #222 center/cover no-repeat;
-      display:flex;
-      align-items:flex-end;
-      padding:18px;
-    }
-
-    .banner .banner-overlay{
-      position:absolute;
-      inset:0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.7) 100%);
-    }
-
-    .banner .banner-content{
-      position:relative;
-      z-index:2;
-      display:flex;
-      gap:16px;
-      width:100%;
-      align-items:end;
-      justify-content:space-between;
-    }
-
-    .banner-left{
-      display:flex;
-      gap:12px;
-      align-items:center;
-    }
-
-    .banner-left img.logo-small{
-      width:120px;
-      height:120px;
-      object-fit:cover;
-      border-radius:8px;
-      border:2px solid rgba(255,255,255,0.04);
-      background:var(--glass);
-    }
-
-    .banner-left .meta{
-      color:var(--muted);
-    }
-
-    .banner-left h2{
-      margin:0 0 6px 0;
-      color:var(--accent);
-      font-family:"Oswald",sans-serif;
-      font-size:22px;
-    }
-
-    .banner-left p{
-      margin:0;
-      font-size:13px;
-      color:#cfcfcf;
-      opacity:0.9
-    }
-
-    .actions{
-      display:flex;
-      gap:12px;
-      align-items:center;
-    }
-
-    .btn{
-      background:linear-gradient(180deg,var(--accent), #b32b2b);
-      color:white;
-      padding:12px 18px;
-      border-radius:8px;
-      font-weight:700;
-      text-decoration:none;
-      display:inline-flex;
-      gap:10px;
-      align-items:center;
-      box-shadow: 0 6px 18px rgba(244,67,54,0.12);
-      border: none;
-      cursor:pointer;
-    }
-
-    .btn.secondary{
-      background:transparent;
-      color:var(--muted);
-      border:1px solid rgba(255,255,255,0.04);
-      font-weight:600;
-      padding:10px 14px;
-    }
-
-    .info-row{
-      display:flex;
-      gap:12px;
-      margin-top:14px;
-      align-items:center;
-      flex-wrap:wrap;
-    }
-
-    .info-card{
-      background:rgba(255,255,255,0.02);
-      padding:10px 12px;
-      border-radius:8px;
-      min-width:140px;
-      color:var(--muted);
-      font-size:13px;
-      display:flex;
-      flex-direction:column;
-      gap:6px;
-    }
-
-    .info-card strong{
-      color:#fff;
-      font-weight:700
-    }
-
-    .info-card .label{
-      font-size:12px;
-      color:#bdbdbd
-    }
-
-    .game-body{
-      padding:18px;
-      display:block;
-    }
-
-    .description{
-      background:transparent;
-      color:var(--muted);
-      line-height:1.5;
-      font-size:15px;
-      border-radius:8px;
-    }
-
-    .description h3{
-      color:var(--accent);
-      margin-top:0;
-    }
-
-    .description h4{
-      color:var(--accent);
-      margin-bottom:8px;
-    }
-
-    .description .report-image {
-      width:100%;
-      max-width:100%;
-      height:auto;
-      border-radius:8px;
-      margin-top:16px;
-      display:block;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-    }
-
-    .side{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
-
-    .panel{
-      background:rgba(255,255,255,0.02);
-      padding:12px;
-      border-radius:8px;
-    }
-
-    .friends .friend{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      padding:8px 0;
-      border-bottom:1px solid rgba(255,255,255,0.02);
-    }
-
-    .friends .friend:last-child{
-      border-bottom:0
-    }
-
-    .friend img{
-      width:40px;
-      height:40px;
-      border-radius:6px;
-      object-fit:cover
-    }
-
-    .achievements .bar{
-      height:10px;
-      background:rgba(255,255,255,0.04);
-      border-radius:6px;
-      overflow:hidden;
-      margin-top:8px;
-    }
-
-    .achievements .bar > i{
-      display:block;
-      height:100%;
-      background:linear-gradient(90deg,var(--accent), #ff8a80);
-      width:46%;
-    }
-
-    footer.sitefoot{
-      margin-top:22px;
-      text-align:center;
-      color:#9b9b9b;
-      font-size:13px;
-    }
-
-    #user-panel{
-    position:relative;
-}
-
-.discord-login{
-
-    display:flex;
-    align-items:center;
-    gap:10px;
-
-    padding:12px 18px;
-
-    border:none;
-
-    border-radius:10px;
-
-    background:#5865F2;
-
-    color:white;
-
-    cursor:pointer;
-
-    font-size:14px;
-
-    font-weight:700;
-
-    transition:.25s;
-
-    box-shadow:0 8px 24px rgba(88,101,242,.30);
-
-}
-
-.discord-login:hover{
-
-    transform:translateY(-2px);
-
-    background:#6974f3;
-
-}
-
-.user-card{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    background:rgba(255,255,255,.05);
-
-    padding:8px 14px;
-
-    border-radius:12px;
-
-    backdrop-filter:blur(12px);
-
-    border:1px solid rgba(255,255,255,.05);
-
-    cursor:pointer;
-
-    transition:.25s;
-
-}
-
-.user-card:hover{
-
-    background:rgba(255,255,255,.08);
-
-}
-
-.user-card img{
-
-    width:48px;
-
-    height:48px;
-
-    border-radius:50%;
-
-    border:2px solid var(--accent);
-
-}
-
-.user-name{
-
-    color:white;
-
-    font-weight:700;
-
-}
-
-.user-status{
-
-    color:#77ff9c;
-
-    font-size:12px;
-
-}
-
-/* ========================= */
-/* USER PANEL                */
-/* ========================= */
-
-#user-panel{
-    position:relative;
-}
-
-.user-card{
-
-    display:flex;
-    align-items:center;
-    gap:14px;
-
-    padding:12px 16px;
-
-    border-radius:12px;
-
-    background:rgba(255,255,255,.04);
-
-    border:1px solid rgba(255,255,255,.05);
-
-    cursor:pointer;
-
-    transition:.25s;
-
-}
-
-.user-card:hover{
-
-    background:rgba(255,255,255,.08);
-
-    transform:translateY(-2px);
-
-}
-
-.user-card img{
-
-    width:46px;
-    height:46px;
-
-    border-radius:50%;
-
-    border:2px solid var(--accent);
-
-}
-
-.user-info{
-
-    flex:1;
-
-}
-
-.user-name{
-
-    color:white;
-
-    font-weight:700;
-
-}
-
-.user-status{
-
-    font-size:12px;
-
-    color:#a5a5a5;
-
-    margin-top:2px;
-
-}
-
-.user-arrow{
-
-    transition:.25s;
-
-    color:white;
-
-}
-
-.user-menu{
-
-    position:absolute;
-
-    top:calc(100% + 10px);
-
-    right:0;
-
-    width:240px;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
-    background:#161616;
-
-    border:1px solid rgba(255,255,255,.06);
-
-    box-shadow:0 15px 35px rgba(0,0,0,.45);
-
-    opacity:0;
-
-    visibility:hidden;
-
-    transform:translateY(-10px);
-
-    transition:.25s;
-
-    z-index:999;
-
-}
-
-.user-menu.show{
-
-    opacity:1;
-
-    visibility:visible;
-
-    transform:translateY(0);
-
-}
-
-.user-card.open .user-arrow{
-
-    transform:rotate(180deg);
-
-}
-
-.user-menu button{
-
-    width:100%;
-
-    background:none;
-
-    border:none;
-
-    color:white;
-
-    padding:14px 18px;
-
-    text-align:left;
-
-    cursor:pointer;
-
-    transition:.2s;
-
-    font-size:14px;
-
-}
-
-.user-menu button:hover{
-
-    background:rgba(244,67,54,.15);
-
-}
-
-.user-menu hr{
-
-    margin:0;
-
-    border:none;
-
-    border-top:1px solid rgba(255,255,255,.06);
-
-}
-
-#logout-button{
-
-    color:#ff8f8f;
-
-}
-    
-    /* Responsive */
-    @media (max-width:1000px){
-      .main-grid{grid-template-columns:1fr}
-      .banner{height:220px}
-      .banner-left img.logo-small{width:96px;height:96px}
-    }
-  </style>
+  <meta name="description" content="Official page of Dead By NightLight, an asymmetrical horror game on Roblox: 4 survivors vs 1 killer." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body data-page="home" data-root="">
   <div class="wrap">
     <header class="sitebar" role="banner">
-    <div class="brand">
+      <a class="brand" href="./" data-nav="home" aria-label="Dead By NightLight - home">
         <div class="logo" aria-hidden="true">DbN</div>
         <div>
-            <h1>DEAD BY NIGHTLIGHT</h1>
-            <div style="font-size:12px;color:var(--muted)">
-                Official Game Page
-            </div>
+          <h1>DEAD BY NIGHTLIGHT</h1>
+          <div class="brand-sub">Official Game Page</div>
         </div>
-    </div>
-    <div id="user-panel">
-        <button id="discord-login" class="discord-login">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 width="20"
-                 height="20"
-                 fill="currentColor"
-                 viewBox="0 0 16 16">
-
-                <path d="M13.545 2.907A13.227 13.227 0 0 0 10.227 2
-                a.062.062 0 0 0-.06.043
-                c-.145.514-.31 1.184-.425 1.714
-                a12.19 12.19 0 0 0-3.484 0
-                c-.115-.53-.28-1.2-.425-1.714
-                A.062.062 0 0 0 5.773 2
-                a13.14 13.14 0 0 0-3.318.907
-                a.041.041 0 0 0-.019.017
-                C.533 5.91-.32 8.845.099 11.735
-                a.074.074 0 0 0 .028.047
-                a13.394 13.394 0 0 0 4.089 2.088
-                a.061.061 0 0 0 .067-.022
-                c.315-.43.597-.885.84-1.37
-                a.062.062 0 0 0-.034-.084
-                a8.876 8.876 0 0 1-1.285-.613
-                a.062.062 0 0 1-.006-.103
-                c.086-.065.173-.133.257-.202
-                a.061.061 0 0 1 .064-.01
-                c2.684 1.226 5.586 1.226 8.238 0
-                a.061.061 0 0 1 .065.009
-                c.084.07.171.138.257.203
-                a.062.062 0 0 1-.006.102
-                a8.593 8.593 0 0 1-1.286.614
-                a.063.063 0 0 0-.033.084
-                c.244.484.526.939.84 1.369
-                a.06.06 0 0 0 .067.022
-                a13.365 13.365 0 0 0 4.089-2.088
-                a.05.05 0 0 0 .028-.047
-                c.5-3.177-.838-6.084-2.34-8.811
-                a.041.041 0 0 0-.019-.017Z"/>
-            </svg>
-            Continue with Discord
+      </a>
+      <div id="user-panel">
+        <button id="discord-login" class="discord-login" type="button" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.545 2.907A13.227 13.227 0 0 0 10.227 2a.062.062 0 0 0-.06.043c-.145.514-.31 1.184-.425 1.714a12.19 12.19 0 0 0-3.484 0c-.115-.53-.28-1.2-.425-1.714A.062.062 0 0 0 5.773 2a13.14 13.14 0 0 0-3.318.907.041.041 0 0 0-.019.017C.533 5.91-.32 8.845.099 11.735a.074.074 0 0 0 .028.047 13.394 13.394 0 0 0 4.089 2.088.061.061 0 0 0 .067-.022c.315-.43.597-.885.84-1.37a.062.062 0 0 0-.034-.084 8.876 8.876 0 0 1-1.285-.613.062.062 0 0 1-.006-.103c.086-.065.173-.133.257-.202a.061.061 0 0 1 .064-.01c2.684 1.226 5.586 1.226 8.238 0a.061.061 0 0 1 .065.009c.084.07.171.138.257.203a.062.062 0 0 1-.006.102 8.593 8.593 0 0 1-1.286.614.063.063 0 0 0-.033.084c.244.484.526.939.84 1.369a.06.06 0 0 0 .067.022 13.365 13.365 0 0 0 4.089-2.088.05.05 0 0 0 .028-.047c.5-3.177-.838-6.084-2.34-8.811a.041.041 0 0 0-.019-.017Z"/></svg>
+          Continue with Discord
         </button>
-    </div>
-</header>
+      </div>
+    </header>
 
-    <!-- Grid principal -->
-    <div class="main-grid">
+    <main data-view="home" class="main-grid">
 
       <!-- Ficha del juego -->
       <section class="game-card" aria-labelledby="titulo-juego">
 
-        <!-- Banner -->
-        <div class="banner" id="banner" style="background-image:url('Primera Captura Profesional - Piso Superior del Laboratorio Nacional.png');">
+        <div class="banner" id="banner">
           <div class="banner-overlay" aria-hidden="true"></div>
 
           <div class="banner-content">
             <div class="banner-left">
-              <img src="Logos-DbN/MAIN_GAME_LOGO.png" alt="Logo del juego" class="logo-small" />
+              <img src="Logos-DbN/MAIN_GAME_LOGO.png" alt="Dead By NightLight logo" class="logo-small" />
               <div class="meta">
                 <h2 id="titulo-juego">Dead By NightLight</h2>
                 <p id="subtitulo">😇 EARLY GAME RELEASE is now LIVE! 🥳</p>
-                <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
-                  <img id="pegi-badge" src="MAIN_GAME_PEGI.jpg" alt="PEGI +7" style="height:36px;border-radius:6px;object-fit:contain" />
-                  <div style="font-size:13px;color:#d0d0d0">Asymmetrical • Horror • Multiplayer</div>
+                <div class="banner-tags">
+                  <img id="pegi-badge" src="MAIN_GAME_PEGI.jpg" alt="PEGI +7" />
+                  <span>Asymmetrical • Horror • Multiplayer</span>
                 </div>
               </div>
             </div>
@@ -651,16 +53,12 @@
               <a href="https://www.roblox.com/games/83394339399379/Dead-By-NightLight"
                 class="btn"
                 id="installBtn"
-                role="button"
-                aria-pressed="false"
                 target="_blank"
                 rel="noopener noreferrer">
-
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.95">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.95" aria-hidden="true">
                   <path d="M12 2v14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M5 9l7-7 7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-
                 Play Now
               </a>
 
@@ -681,11 +79,10 @@
 
             <div class="info-card" role="listitem">
               <span class="label">LAST WEB UPDATE</span>
-              <strong id="ultima-update-web">September 26th, 2026</strong>
+              <strong id="ultima-update-web">December 17th, 2026</strong>
             </div>
           </div>
 
-          <!-- Cuerpo con descripción -->
           <div class="game-body" style="margin-top:14px;">
             <div class="description">
               <h3>What is Dead By NightLight?</h3>
@@ -718,86 +115,62 @@
       </section>
 
       <!-- Columna derecha -->
-      <aside class="side" aria-label="Columna lateral">
+      <aside class="side" aria-label="Sidebar">
 
         <div class="panel">
-          <h4 style="margin:0 0 8px 0;color:var(--accent)">Update logs [NOT YET AVAILABLE FOR READING]</h4>
-          <ul style="padding-left:18px;margin:0">
-            <li><a href="#" style="color:var(--accent)">Halloween 25'</a></li>
-            <li><a href="#" style="color:var(--accent)">Christmas 25'</a></li>
-            <li><a href="#" style="color:var(--accent)">Q1 26'</a></li>
-            <li><a href="#" style="color:var(--accent)">Summer 26'</a></li>
-            <li><a href="#" style="color:var(--accent)">September 25th, 2026</a></li>
+          <h4>Update logs [NOT YET AVAILABLE FOR READING]</h4>
+          <ul>
+            <li><a class="link" href="#">Halloween 25'</a></li>
+            <li><a class="link" href="#">Christmas 25'</a></li>
+            <li><a class="link" href="#">Q1 26'</a></li>
+            <li><a class="link" href="#">Summer 26'</a></li>
+            <li><a class="link" href="#">September 25th, 2026</a></li>
           </ul>
         </div>
 
-        <div class="panel">
-          <h4 style="margin:0 0 8px 0;color:var(--accent)">Recommendation</h4>
-          <p style="margin:0;color:#d0d0d0">Would you recommend this game to your friends?</p>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <button class="btn secondary" style="flex:1" type="button">Yes</button>
-            <button class="btn secondary" style="flex:1" type="button">No</button>
+        <div class="panel" id="recommendation">
+          <h4>Recommendation</h4>
+          <p class="text">Would you recommend this game to your friends?</p>
+          <div class="rec-buttons">
+            <button class="btn secondary" id="rec-yes" type="button" aria-pressed="false">👍 Yes</button>
+            <button class="btn secondary" id="rec-no" type="button" aria-pressed="false">👎 No</button>
           </div>
+          <div class="rec-result" id="rec-result" aria-live="polite">Loading votes…</div>
+        </div>
+
+        <div class="panel achievements" id="achievements-panel">
+          <h4>Achievements</h4>
+          <div class="small" id="ach-text">Loading…</div>
+          <div class="bar" aria-hidden="true"><i id="ach-bar"></i></div>
+          <div class="small ach-last" id="ach-last" style="margin-top:8px" hidden></div>
+          <a class="link small" data-nav="dashboard" data-section="achievements" href="dashboard/#achievements" style="display:inline-block;margin-top:8px">View all in dashboard →</a>
         </div>
 
         <div class="panel">
-          <h4 style="margin:0 0 8px 0;color:var(--accent)">Achievements</h4>
-          <div class="achievements">
-            <div style="font-size:13px;color:#d0d0d0">You have unlocked <strong>0/5</strong> (0%)</div>
-            <div class="bar" aria-hidden="true"><i></i></div>
-            <div style="margin-top:8px;font-size:13px;color:#cfcfcf">Last achievement: <strong></strong></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h4 style="margin:0 0 8px 0;color:var(--accent)">Links</h4>
+          <h4>Links</h4>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <a href="https://discord.gg/Fk9uX8AvxY" style="color:var(--accent)">Discord</a>
-            <a href="https://www.roblox.com/share/g/215604574" style="color:var(--accent)">Roblox Group</a>
-            <a href="https://www.youtube.com/@Adeveloper_games" style="color:var(--accent)">YouTube</a>
+            <a class="link" href="https://discord.gg/Fk9uX8AvxY" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a class="link" href="https://www.roblox.com/share/g/215604574" target="_blank" rel="noopener noreferrer">Roblox Group</a>
+            <a class="link" href="https://www.youtube.com/@Adeveloper_games" target="_blank" rel="noopener noreferrer">YouTube</a>
           </div>
         </div>
 
       </aside>
-    </div>
 
-    <!-- Footer -->
+      <audio id="bg-audio" src="WebDbN-Song.mp3" loop preload="metadata"></audio>
+    </main>
+
     <footer class="sitefoot" role="contentinfo">
       <div>&copy; Dead By NightLight © 2021 - 2027 // Adeveloper_games. All Rights Reserved.</div>
     </footer>
-
   </div>
 
-  <!-- Audio oculto -->
-  <audio id="bg-audio" src="WebDbN-Song.mp3" loop preload="auto" autoplay></audio>
-
-  <script>
-    const audio = document.getElementById('bg-audio');
-    const audioBtn = document.getElementById('audioToggle');
-    let audioPlaying = false;
-
-    window.addEventListener('load', () => {
-      audio.play().then(() => {
-        audioPlaying = true;
-        audioBtn.textContent = '🔈 Pause Music';
-      }).catch(() => {
-        audioPlaying = false;
-        audioBtn.textContent = '🔊 Play Music';
-      });
-    });
-
-    audioBtn.addEventListener('click', () => {
-      if (audioPlaying) {
-        audio.pause();
-        audioBtn.textContent = '🔊 Play Music';
-      } else {
-        audio.play().then(() => {
-          audioBtn.textContent = '🔈 Pause Music';
-        }).catch(() => {});
-      }
-      audioPlaying = !audioPlaying;
-    });
-  </script>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/boot.js"></script>
 </body>
 </html>

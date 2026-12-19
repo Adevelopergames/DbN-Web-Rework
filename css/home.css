@@ -1,0 +1,119 @@
+/* Script de CSS hecho por @Adeveloper_games */
+/* Página principal */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    align-items: start;
+}
+
+.game-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Si la primera imagen no existe o está vacía, se ve la segunda (y si no, el gris de fondo). */
+.banner {
+    position: relative;
+    height: 320px;
+    background-color: #222;
+    background-image:
+        url("../Banners-DbN/Primera%20Captura%20Profesional%20-%20Piso%20Superior%20del%20Laboratorio%20Nacional.png"),
+        url("../Banners-DbN/Dead%20By%20NightLight%20-%20Sexto%20Aniversario%20en%20el%20Desarrollo.png");
+    background-position: center, center;
+    background-size: cover, cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+}
+
+.banner .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.banner .banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.banner-left { display: flex; gap: 12px; align-items: center; }
+
+.banner-left img.logo-small {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.04);
+    background: var(--panel);
+}
+
+.banner-left h2 {
+    margin: 0 0 6px 0;
+    color: var(--accent);
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+}
+
+.banner-left p { margin: 0; font-size: 13px; color: #cfcfcf; opacity: 0.9; }
+
+.banner-tags { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+.banner-tags img { height: 36px; border-radius: 6px; object-fit: contain; }
+.banner-tags span { font-size: 13px; color: #d0d0d0; }
+
+.actions { display: flex; gap: 12px; align-items: center; }
+
+.info-row { display: flex; gap: 12px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+
+.info-card {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-width: 140px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-card strong { color: #fff; font-weight: 700; }
+.info-card .label { font-size: 12px; color: #bdbdbd; }
+
+.game-body { padding: 18px; }
+
+.description { color: var(--muted); line-height: 1.5; font-size: 15px; border-radius: 8px; }
+.description h3 { color: var(--accent); margin-top: 0; }
+
+.side { display: flex; flex-direction: column; gap: 12px; }
+.side ul { padding-left: 18px; margin: 0; }
+.side a.link { color: var(--accent); }
+.side a.link:hover { text-decoration: underline; }
+.side .text { margin: 0; color: #d0d0d0; font-size: 14px; }
+.side .small { font-size: 13px; color: #cfcfcf; }
+
+/* Recomendación */
+.rec-buttons { display: flex; gap: 8px; margin-top: 10px; }
+.rec-buttons .btn { flex: 1; }
+.rec-result { margin-top: 12px; font-size: 13px; color: #cfcfcf; }
+.rec-result .bar > i { background: linear-gradient(90deg, var(--accent-2), #7ee2a1); }
+
+/* Logros */
+.ach-last strong { color: white; }
+
+@media (max-width: 1000px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .banner { height: auto; min-height: 220px; }
+    .banner-left img.logo-small { width: 96px; height: 96px; }
+}
